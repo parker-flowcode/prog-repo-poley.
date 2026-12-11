@@ -7,7 +7,7 @@ def sum_even_numbers(limit):
 
 if __name__ == "__main__":
     limits = [10, 15, 20, 25]
-    with Pool() as pool:
+    with Pool(processes=2) as pool:
         results = pool.map(sum_even_numbers, limits)
 
     for limit, total in zip(limits, results):

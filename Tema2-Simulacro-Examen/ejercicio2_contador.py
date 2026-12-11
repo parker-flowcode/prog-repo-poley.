@@ -1,6 +1,5 @@
 # Ejercicio 2: Contador
 import multiprocessing
-import os
 
 def increase_counter(counter, lock, repetitions):
     for _ in range(repetitions):
@@ -9,6 +8,7 @@ def increase_counter(counter, lock, repetitions):
 
 if __name__ == "__main__":
     counter = multiprocessing.Value("i", 0)
+    # El Lock evita condiciones de carrera asegurando que solo un proceso modifique el contador a la vez.
     lock = multiprocessing.Lock()
     processes = []
 
